@@ -50,9 +50,9 @@ STORIES = [
     ("CHINA / N. KOREA", "Kim makes first state visit to China",
      "Kim Jong Un arrived by armoured train for a "
      "1-3 Dec state visit, Reuters reported."),
-    ("ARIZONA, USA", "TSMC adds $100bn to chip plans",
-     "TSMC raised Arizona investment to $265bn at "
-     "the Phoenix plant opening with Trump."),
+    ("ARIZONA, USA", "TSMC Arizona plan stays $265bn",
+     "The company clarified no new addition at the "
+     "Phoenix groundbreaking with Trump."),
     ("UNITED STATES", "Jobs fall by 6,000 in November",
      "Payrolls shrank against forecasts. Unemployment "
      "eased to 4.0 percent."),
@@ -192,12 +192,16 @@ def render(variant, out):
         cx = M + 14 + col * ((W - 2 * M) // 2)
         cy = ty
         for item in TICKER[col * half:(col + 1) * half]:
-            lines = wrap(d, item, font(SANS, 13), (W - 2 * M) // 2 - 28)
+            lines = wrap(d, item, font(SANS, 14), (W - 2 * M) // 2 - 28)
             for line in lines[:2]:
-                d.text((cx, cy), line, font=font(SANS, 13),
+                d.text((cx, cy), line, font=font(SANS, 14),
                        fill=pal["band_ink"])
-                cy += 15
-            cy += 2
+                cy += 17
+            cy += 4
+    foot = ("Sources: Reuters, AFP, European Council, United Nations, "
+            "WHO, OECD and Indonesian national police, 4 Dec 2026.")
+    d.text((M + 14, H - 48), foot, font=font(SANS, 13),
+           fill=pal["band_ink"])
     img.save(out, optimize=True)
     print(out, img.size)
 
